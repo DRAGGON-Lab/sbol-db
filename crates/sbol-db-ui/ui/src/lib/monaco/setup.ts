@@ -8,6 +8,9 @@
 
 import { loader } from "@monaco-editor/react";
 import * as monaco from "monaco-editor";
+
+import { brand } from "@sbol-db-brand";
+
 import { registerSparql } from "./sparql-lang";
 import { registerSql } from "./sql-lang";
 
@@ -37,7 +40,7 @@ export function setupMonaco(): void {
   // used by the rest of the chrome (hsl 240 6% 7%). Each token group
   // gets its own hue so they're cleanly distinguishable against the
   // foreground color (`e4e4e7`) without being noisy.
-  monaco.editor.defineTheme("sbol-lab-dark", {
+  defineTheme("dark", {
     base: "vs-dark",
     inherit: true,
     rules: [
@@ -73,7 +76,7 @@ export function setupMonaco(): void {
   // Light theme — clean white background, near-black foreground.
   // Same token assignments, darker variants of each hue so they read
   // against white.
-  monaco.editor.defineTheme("sbol-lab-light", {
+  defineTheme("light", {
     base: "vs",
     inherit: true,
     rules: [
@@ -118,3 +121,18 @@ export const SBOL_LAB_THEME_LIGHT = "sbol-lab-light";
 // to its default `vs` (light) theme. The `initialized` guard makes
 // repeat calls free.
 setupMonaco();
+
+function defineTheme(
+  mode: "light" | "dark",
+  theme: monaco.editor.IStandaloneThemeData
+): void {
+  const overrides = brand.editor?.[mode];
+  if (overrides) {
+    theme.rules = theme.rules.map((rule) => ({
+      ...rule,
+      foreground: overrides.foregrounds[rule.token] ?? rule.foreground,
+    }));
+    theme.colors = { ...theme.colors, ...overrides.colors };
+  }
+  monaco.editor.defineTheme(`sbol-lab-${mode}`, theme);
+}

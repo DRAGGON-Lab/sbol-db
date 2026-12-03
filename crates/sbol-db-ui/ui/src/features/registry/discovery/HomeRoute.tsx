@@ -35,7 +35,7 @@ export default function HomeRoute() {
               Open biological design infrastructure
             </p>
             <h1 className="mt-5 max-w-4xl text-balance text-5xl font-medium leading-[0.96] tracking-[-0.045em] sm:text-6xl lg:text-[clamp(3rem,4.5vw,4.5rem)]">
-              <span className="block md:whitespace-nowrap">
+              <span className="registry-hero-heading block md:whitespace-nowrap">
                 Find, share, and reuse
               </span>
               <span className="block">biological designs.</span>
@@ -286,8 +286,8 @@ function RegistryPrimer() {
     },
   ];
   return (
-    <aside className="flex flex-col items-center justify-center bg-background px-4 py-12 sm:px-6 lg:w-[calc(100%+max(0px,calc(50vw-45rem)))] lg:px-10 lg:py-20 xl:px-14">
-      <div className="w-full max-w-2xl border border-foreground/20 bg-muted/35">
+    <aside className="registry-hero-field flex flex-col items-center justify-center bg-background px-4 py-12 sm:px-6 lg:w-[calc(100%+max(0px,calc(50vw-45rem)))] lg:px-10 lg:py-20 xl:px-14">
+      <div className="registry-hero-primer w-full max-w-2xl border border-foreground/20 bg-muted/35">
         <div className="flex items-center justify-between border-b border-foreground/15 px-4 py-3">
           <span className="ledger-label text-muted-foreground">
             Anatomy of a record

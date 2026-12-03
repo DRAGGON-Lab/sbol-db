@@ -3,6 +3,7 @@ import { Search } from "lucide-react";
 import type { ReactNode } from "react";
 
 import { BrandMark } from "@/components/lab/BrandMark";
+import { PRODUCT_NAME } from "@/lib/product";
 import { cn } from "@/lib/utils";
 
 type PaletteTone = "promoter" | "cds" | "rbs" | "terminator";
@@ -99,7 +100,7 @@ export function ProductCommandPalette({
 
         <div className="flex flex-wrap items-center gap-x-4 gap-y-2 border-t bg-muted/20 px-4 py-2 text-[10px] text-muted-foreground">
           <span className="ledger-label mr-auto hidden text-muted-foreground/65 sm:inline">
-            SBOL DB {indexLabel}
+            {PRODUCT_NAME} {indexLabel}
           </span>
           <PaletteHint keys="↑↓" label="Navigate" />
           <PaletteHint keys="↵" label="Select" />

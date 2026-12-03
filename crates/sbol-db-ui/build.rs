@@ -25,6 +25,7 @@ fn main() {
     std::fs::create_dir_all(&dist_dir).expect("create OUT_DIR/ui-dist");
 
     println!("cargo:rerun-if-env-changed=SBOL_DB_SKIP_UI_BUILD");
+    println!("cargo:rerun-if-env-changed=SBOL_DB_UI_BRAND");
     // A prior build may have emitted the empty fallback because npm was not
     // visible (for example inside cargo-chef), then be reused later in a shell
     // where Node is installed. PATH is an input to `which npm`, so track it and

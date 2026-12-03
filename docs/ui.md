@@ -35,10 +35,10 @@ corresponding admin route. Production builds bake the compiled assets into the
 binary via `rust-embed`, so deploying the application is the same as deploying any
 other route on the server.
 
-Native pages always carry the SBOL DB name and design system. An operator may
-set a deployment name, but it appears only as secondary context. Legacy
-SynBioHub theme fields remain available to compatibility clients and do not
-rename or recolor the native UI.
+Native pages use the branding preset selected at build time. The deployment
+name appears as secondary context. Legacy SynBioHub theme fields are available
+to compatibility clients. Native branding is selected through
+`SBOL_DB_UI_BRAND`.
 
 The shared visual identity is specified in the
 [SBOL DB Design Ledger](design-ledger.md). The public registry uses a warm
@@ -97,9 +97,8 @@ text, topology, and configured vector indexes:
   <img src="images/indexes.png" alt="SBOL DB search index administration showing configured strategies and recent rebuilds" width="900">
 </p>
 
-Instance settings control registry identity, the public origin, newly minted
-object identifiers, front-page context, and access policy without allowing
-deployment branding to replace the SBOL DB product identity:
+Instance settings control the deployment name, public origin, newly minted
+object identifiers, front-page context, and access policy.
 
 <p align="center">
   <img src="images/instance%20settings.png" alt="SBOL DB instance settings for registry identity, public URL, object URI prefix, and access policy" width="900">
@@ -229,6 +228,26 @@ cargo run -p sbol-db -- server
 This is what users see. The Vite dev server is purely a development
 convenience; the binary at `localhost:8888/` serves the same
 compiled assets that ship to production.
+
+### Branding builds and upstream updates
+
+The `draggon-theme` branch builds with the DRAGGON SBOL DB preset by default.
+Its logo, light and dark tokens, and editor colors live in
+`crates/sbol-db-ui/ui/src/branding/draggon/`. For the stock SBOL DB branding,
+build with `SBOL_DB_UI_BRAND=sbol-db`. The choice applies to both Cargo builds
+and the Vite development server.
+
+Advance the fork's `master` with a fast-forward from the original repository,
+then merge the updated `master` into the shared theme branch.
+
+```sh
+git fetch upstream master
+git switch master
+git merge --ff-only upstream/master
+git push origin master
+git switch draggon-theme
+git merge master
+```
 
 ### Useful UI scripts
 

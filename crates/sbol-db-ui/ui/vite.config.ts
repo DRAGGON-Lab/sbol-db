@@ -5,6 +5,13 @@ import http from "node:http";
 import path from "node:path";
 import type { IncomingMessage, ServerResponse } from "node:http";
 
+import { brandNames } from "./src/branding/names";
+
+const brand = process.env.SBOL_DB_UI_BRAND ?? "draggon";
+if (brand !== "draggon" && brand !== "sbol-db") {
+  throw new Error("SBOL_DB_UI_BRAND must be draggon or sbol-db");
+}
+
 // Backend-API proxy for the root-mounted portal. Some legacy/original SBOL DB
 // API paths overlap client-side page families (`/objects/view/*`, `/setup`, `/register`).
 // Mirror the Rust dispatch boundary: explicit browser navigation stays with
@@ -82,9 +89,24 @@ const forwardRootApi: PluginOption = {
 // still serve the same index and immediately redirect client-side to `/admin`.
 export default defineConfig({
   base: "/",
-  plugins: [react(), svgr(), forwardRootApi],
+  plugins: [
+    react(),
+    svgr(),
+    forwardRootApi,
+    {
+      name: "sbol-db-brand",
+      transformIndexHtml(html) {
+        return html
+          .replace("%SBOL_DB_UI_BRAND%", brand)
+          .replace("%SBOL_DB_UI_NAME%", brandNames[brand]);
+      },
+    },
+  ],
   resolve: {
-    alias: { "@": path.resolve(__dirname, "src") },
+    alias: {
+      "@": path.resolve(__dirname, "src"),
+      "@sbol-db-brand": path.resolve(__dirname, "src/branding", brand),
+    },
   },
   server: {
     port: 5173,

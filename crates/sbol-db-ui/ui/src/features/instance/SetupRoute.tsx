@@ -8,7 +8,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { setupInstance } from "@/features/instance/api";
 import { instanceKeys, useInstance } from "@/features/instance/queries";
-import { PRODUCT_NAME } from "@/lib/product";
+import { DEFAULT_INSTANCE_NAME, PRODUCT_NAME } from "@/lib/product";
 
 export default function SetupRoute() {
   const instance = useInstance();
@@ -16,7 +16,7 @@ export default function SetupRoute() {
   const navigate = useNavigate();
   const origin = window.location.origin;
   const [form, setForm] = useState({
-    instanceName: PRODUCT_NAME,
+    instanceName: DEFAULT_INSTANCE_NAME,
     instanceUrl: origin,
     uriPrefix: `${origin}/`,
     frontPageText: "",

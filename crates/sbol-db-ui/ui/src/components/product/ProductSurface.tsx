@@ -6,7 +6,8 @@ import { cn } from "@/lib/utils";
 export type SurfaceDensity = "comfortable" | "compact" | "workbench";
 
 const surfaceDensity: Record<SurfaceDensity, string> = {
-  comfortable: "rounded-[4px] shadow-[0_1px_0_hsl(var(--foreground)/0.06)]",
+  comfortable:
+    "rounded-[var(--card-radius,4px)] shadow-[var(--card-shadow,0_1px_0_hsl(var(--foreground)/0.06))]",
   compact: "rounded-[3px]",
   workbench: "rounded-[2px]",
 };
