@@ -36,7 +36,7 @@ export function SearchBox({
       role="search"
       onSubmit={submit}
       className={cn(
-        "flex items-center border border-input bg-card shadow-[0_2px_0_hsl(var(--foreground)/0.05)] transition-[border-color,box-shadow] duration-150 focus-within:border-primary/65 focus-within:shadow-[0_0_0_3px_hsl(var(--primary)/0.10)]",
+        "registry-search flex items-center border border-input bg-card shadow-[0_2px_0_hsl(var(--foreground)/0.05)] transition-[border-color,box-shadow] duration-150 focus-within:border-primary/65 focus-within:shadow-[0_0_0_3px_hsl(var(--primary)/0.10)]",
         size === "hero" && "border-foreground/25",
         className
       )}
@@ -63,7 +63,7 @@ export function SearchBox({
         type="submit"
         size={size === "hero" ? "lg" : "default"}
         className={cn(
-          "self-stretch rounded-none border-l border-primary/30",
+          "registry-search-submit self-stretch rounded-none border-l border-primary/30",
           size === "hero" && "h-auto px-6 sm:px-8"
         )}
       >

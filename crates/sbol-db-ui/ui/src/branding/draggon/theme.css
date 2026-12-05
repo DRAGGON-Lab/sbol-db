@@ -1,0 +1,121 @@
+:root[data-brand="draggon"] {
+  --brand-violet: 271.55 55.24% 58.82%;
+  --brand-green: 97.97 66.67% 62.35%;
+  --neruda-navy: 211.2 55.56% 17.65%;
+  --background: 40 37.5% 96.86%;
+  --foreground: 247.06 28.81% 11.57%;
+  --card: 0 0% 100%;
+  --card-foreground: var(--foreground);
+  --popover: var(--card);
+  --popover-foreground: var(--foreground);
+  --primary: 271.07 51.85% 42.35%;
+  --primary-foreground: 0 0% 100%;
+  --secondary: 42 31.25% 93.73%;
+  --secondary-foreground: var(--foreground);
+  --muted: 42.86 28% 95.1%;
+  --muted-foreground: 255 10.99% 35.69%;
+  --accent: 256 100% 97.06%;
+  --accent-foreground: 260.63 64.86% 29.02%;
+  --border: 280 12.33% 85.69%;
+  --input: 270 8.7% 54.9%;
+  --ring: var(--primary);
+  --radius: 0.5rem;
+  --radius-surface: 0.75rem;
+  --radius-feature: 1rem;
+  --surface-shadow: hsl(var(--foreground) / 0.06);
+  --rule: var(--neruda-navy);
+  --sidebar-background: var(--secondary);
+  --sidebar-foreground: var(--neruda-navy);
+  --sidebar-primary: var(--primary);
+  --sidebar-primary-foreground: var(--primary-foreground);
+  --sidebar-accent: 270 45% 92.16%;
+  --sidebar-accent-foreground: var(--accent-foreground);
+  --sidebar-border: var(--border);
+  --sidebar-ring: var(--ring);
+  --font-display:
+    Futura, "Futura PT", "Century Gothic", Inter, ui-sans-serif, system-ui,
+    sans-serif;
+  --control-radius: var(--radius);
+  --card-radius: var(--radius-surface);
+  --card-shadow: 0 1px 2px var(--surface-shadow);
+  --selection-background: hsl(var(--brand-green) / 0.19);
+  --registry-field-accent: hsl(var(--brand-violet) / 0.08);
+}
+
+:root[data-brand="draggon"].dark {
+  --background: 240 29.03% 6.08%;
+  --foreground: 253.85 33.33% 92.35%;
+  --card: 245.45 21.57% 10%;
+  --popover: 244.62 20.63% 12.35%;
+  --primary: 266.57 53.03% 74.12%;
+  --primary-foreground: 247.06 28.81% 11.57%;
+  --secondary: var(--popover);
+  --muted: var(--popover);
+  --muted-foreground: 252.5 13.95% 66.27%;
+  --accent: 259.2 28.09% 17.45%;
+  --accent-foreground: 252.5 94.74% 85.1%;
+  --border: 252.63 16.52% 22.55%;
+  --input: 258.26 9.31% 48.43%;
+  --surface-shadow: hsl(0 0% 0% / 0.4);
+  --rule: var(--muted-foreground);
+  --sidebar-background: 245 26.09% 9.02%;
+  --sidebar-foreground: var(--foreground);
+  --sidebar-accent: var(--accent);
+}
+
+[data-brand="draggon"] .registry-hero-field {
+  --arc-radius: clamp(12rem, 30vw, 25rem);
+  background-image:
+    radial-gradient(
+      circle at 88% 36%,
+      transparent calc(var(--arc-radius) - 1px),
+      hsl(var(--brand-violet) / 0.23) var(--arc-radius),
+      transparent calc(var(--arc-radius) + 1px)
+    ),
+    radial-gradient(
+      circle at 72% 53%,
+      transparent calc(var(--arc-radius) - 1px),
+      hsl(var(--brand-green) / 0.3) var(--arc-radius),
+      transparent calc(var(--arc-radius) + 1px)
+    );
+}
+
+[data-brand="draggon"] .product-signature-rail {
+  background: linear-gradient(
+    90deg,
+    hsl(var(--brand-violet)) 93%,
+    hsl(var(--brand-green)) 93%
+  );
+}
+
+[data-brand="draggon"] .product-signature-rail > span {
+  visibility: hidden;
+}
+
+[data-brand="draggon"] .registry-hero-heading {
+  white-space: normal;
+}
+
+[data-brand="draggon"] .registry-hero-primer {
+  overflow: hidden;
+  border-radius: var(--card-radius);
+  border-color: hsl(var(--border));
+  background-color: hsl(var(--card));
+  box-shadow: var(--card-shadow);
+}
+
+[data-brand="draggon"] .registry-search {
+  border-radius: var(--control-radius);
+  border-color: hsl(var(--input));
+  box-shadow: var(--card-shadow);
+}
+
+[data-brand="draggon"] .registry-search:focus-within {
+  border-color: hsl(var(--ring));
+  box-shadow: 0 0 0 3px hsl(var(--ring) / 0.1);
+}
+
+[data-brand="draggon"] .registry-search-submit {
+  border-radius: 0 calc(var(--control-radius) - 1px)
+    calc(var(--control-radius) - 1px) 0;
+}

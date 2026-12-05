@@ -12,7 +12,7 @@ const NativeSelect = React.forwardRef<
   <div className={cn("relative", className)}>
     <select
       ref={ref}
-      className="peer flex h-9 w-full appearance-none rounded-[3px] border border-input bg-background py-1 pl-3 pr-9 text-sm shadow-[inset_0_1px_0_hsl(var(--foreground)/0.03)] transition-[border-color,box-shadow] duration-150 focus-visible:outline-none focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/10 disabled:cursor-not-allowed disabled:opacity-50"
+      className="peer flex h-9 w-full appearance-none rounded-[var(--control-radius,3px)] border border-input bg-background py-1 pl-3 pr-9 text-sm shadow-[inset_0_1px_0_hsl(var(--foreground)/0.03)] transition-[border-color,box-shadow] duration-150 focus-visible:outline-none focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/10 disabled:cursor-not-allowed disabled:opacity-50"
       {...props}
     >
       {children}

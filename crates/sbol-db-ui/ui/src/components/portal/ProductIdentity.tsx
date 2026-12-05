@@ -3,7 +3,7 @@ import { useEffect } from "react";
 import { useInstance } from "@/features/instance/queries";
 import { productDocumentTitle } from "@/lib/product";
 
-/** Keep browser metadata aligned with the fixed SBOL DB product identity. */
+/** Keep the browser title aligned with the theme's product identity. */
 export default function ProductIdentity() {
   const instance = useInstance();
 

@@ -151,7 +151,10 @@ export function ProductAccountControl({
 
 export function ProductSignatureRail({ className }: { className?: string }) {
   return (
-    <div className={cn("flex h-1", className)} aria-hidden="true">
+    <div
+      className={cn("product-signature-rail flex h-1", className)}
+      aria-hidden="true"
+    >
       <span className="flex-1 bg-sbol-promoter" />
       <span className="flex-[2] bg-sbol-rbs" />
       <span className="flex-1 bg-sbol-cds" />

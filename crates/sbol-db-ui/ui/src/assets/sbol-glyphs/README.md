@@ -18,7 +18,7 @@ Core glyphs were downloaded 2026-08-01; the operator, origin, and no-glyph
 assets were downloaded 2026-08-03. Do not redraw or approximate standard glyphs. Add or
 update assets only from an official SBOL Visual release or service endpoint.
 
-The top-navigation `BrandMark` and `public/favicon.svg` reuse the exact promoter
+The default SBOL DB `BrandMark` and `public/favicon.svg` reuse the exact promoter
 path coordinates as the compact product mark. Stroke weight is adjusted for
 legibility at favicon size, but the glyph geometry is unchanged. Its teal color
 is SBOL DB presentation styling; SBOL Visual does not prescribe promoter color.

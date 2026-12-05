@@ -7,15 +7,7 @@ export default {
   theme: {
     extend: {
       fontFamily: {
-        display: [
-          "Iowan Old Style",
-          "Palatino Linotype",
-          "Book Antiqua",
-          "Palatino",
-          "Georgia",
-          "ui-serif",
-          "serif",
-        ],
+        display: ["var(--font-display)"],
         sans: [
           "Inter",
           "ui-sans-serif",

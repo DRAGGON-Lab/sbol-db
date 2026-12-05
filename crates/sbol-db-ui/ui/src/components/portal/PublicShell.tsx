@@ -74,11 +74,11 @@ export default function PublicShell() {
       >
         <Link
           to="/"
-          className="flex min-w-0 shrink-0 items-center gap-3 rounded-[4px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+          className="flex min-w-0 items-center gap-2 rounded-[4px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 sm:shrink-0 sm:gap-3"
         >
-          <BrandMark className="size-10" />
+          <BrandMark className="sm:size-10" />
           <div className="min-w-0">
-            <div className="truncate font-mono text-sm font-semibold tracking-[0.08em]">
+            <div className="font-mono text-xs font-semibold leading-tight tracking-[0.04em] sm:whitespace-nowrap sm:text-sm sm:tracking-[0.08em]">
               {PRODUCT_NAME}
             </div>
             <div className="hidden text-[10px] uppercase tracking-[0.12em] text-muted-foreground sm:block">
@@ -173,7 +173,7 @@ export default function PublicShell() {
                 className="text-muted-foreground hover:text-foreground"
                 to="/about"
               >
-                About SBOL DB
+                About {PRODUCT_NAME}
               </Link>
               <a
                 className="text-muted-foreground hover:text-foreground"

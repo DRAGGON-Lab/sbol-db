@@ -1,10 +1,20 @@
+import { brand } from "@sbol-db-brand";
+
 import { cn } from "@/lib/utils";
 
-/**
- * The official SBOL Visual 3.0 promoter glyph, used as the compact product
- * mark at sizes where a complete cassette would lose legibility.
- */
 export function BrandMark({ className }: { className?: string }) {
+  if (brand.logo) {
+    return (
+      <img
+        src={brand.logo}
+        alt=""
+        width={32}
+        height={32}
+        className={cn("size-8 shrink-0 object-contain", className)}
+      />
+    );
+  }
+
   return (
     <div
       className={cn(
